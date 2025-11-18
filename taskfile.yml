@@ -1,0 +1,30 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  BIN: javalibs-0.0.1-SNAPSHOT-shaded.jar
+  ENTRY: javalibs.Program
+
+tasks:
+  build:
+    cmds:
+      - ./mvnw -Djansi.passthrough=true -Dstyle.color=always clean package -f pom.xml
+    silent: false
+  execute:
+    env:
+      LD_LIBRARY_PATH: /opt/local/lib
+      DYLD_LIBRARY_PATH: /opt/local/lib
+    dir: target
+    cmds:
+      - java --enable-native-access=ALL-UNNAMED -jar {{.BIN}} {{.ENTRY}}
+    silent: false
+  run:
+    deps: [build]
+    env:
+      LD_LIBRARY_PATH: /opt/local/lib
+      DYLD_LIBRARY_PATH: /opt/local/lib
+    dir: target
+    cmds:
+      - java --enable-native-access=ALL-UNNAMED -jar {{.BIN}} {{.ENTRY}}
+    silent: false
